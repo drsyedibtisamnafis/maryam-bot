@@ -1,0 +1,23 @@
+{
+  "posted": [
+    "ce9a06214f7e04a3"
+  ],
+  "used_bg": [
+    "mixkit:35040"
+  ],
+  "last_bg": "mixkit:35040",
+  "last_run": {
+    "at": "2026-12-27T06:06:04+00:00",
+    "facebook": "ok",
+    "instagram_direct": "Meta API error 400: None (code None, subcode None)",
+    "instagram": "ok"
+  },
+  "last_kind": "verse",
+  "last_post_at": "2026-12-27T06:08:13+00:00",
+  "last_story": {
+    "at": "2026-12-27T06:08:13+00:00",
+    "facebook": "ok",
+    "instagram": "ok"
+  },
+  "replied": []
+}
