@@ -45,7 +45,7 @@ reel:
     photo_order: "rotate"      # rotate = a different photo every Reel | random
     human_motion: true         # v9: moves like a real speaker (brows/nods on stressed words, breath before phrases, glances, blinks at pauses)
     engine: "musetalk"         # musetalk = real AI lip-sync (slow on GitHub, ~15-30 min) | simple = quick photo warp
-    lip_match: true            # keeps her real lipstick lips the same size when talking and when closed
+    lip_match: false           # v2 fix: MuseTalk lips are used as-is (the old reshaping made a hazy, hanging smear)
     ai_detail: 0.5             # puts her real skin texture back around the AI mouth (0 = off)
     lip_match_strength: 0.85   # 0 = off, 1 = exactly her photo's lip thickness
     ai_frame_step: 2           # main pass: AI draws every 2nd lip frame (always finishes in time)

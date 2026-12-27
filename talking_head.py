@@ -615,9 +615,10 @@ class _LipFix:
     lips are found by colour, each lip is stretched outward (the opening between the lips is kept)
     and the colour is matched. Plain numpy, works on the 256x256 AI face."""
 
-    def __init__(self, ref256, pts256, strength=0.85):
+    def __init__(self, ref256, pts256, strength=0.85, lower=0.35):
         self.ok = False
         self.strength = float(strength)
+        self.lower = float(lower)
         L = np.asarray(pts256, np.float64)
         c1, c2 = L[61], L[291]
         self.cx0, self.cx1 = float(min(c1[0], c2[0])), float(max(c1[0], c2[0]))
@@ -701,7 +702,9 @@ class _LipFix:
                 c = np.polyfit(uu[keep], vv[keep], 4)
                 res = np.abs(np.polyval(c, uu) - vv)
                 keep = res <= max(1.5, np.percentile(res, 80))
-            out.append(np.polyval(np.polyfit(uu[keep], vv[keep], 4), u))
+            fit = np.polyval(np.polyfit(uu[keep], vv[keep], 4), u)
+            lo_, hi_ = np.percentile(vv[keep], 2), np.percentile(vv[keep], 98)
+            out.append(np.clip(fit, lo_ - 1.0, hi_ + 1.0))     # never beyond what was really measured
         # thickness never negative, inner edges in order
         out[0] = np.minimum(out[0], out[1])
         out[2] = np.maximum(out[2], out[1])
@@ -723,8 +726,13 @@ class _LipFix:
         tl = np.maximum(0, yb - yil)
         s = self.strength
         # target = her real lip thickness (only ever thicker, at most ~1.8x the AI lip)
-        tu_t = tu + s * np.clip(np.interp(u, self.u, self.tu0) - tu, 0, 0.8 * tu + 2)
-        tl_t = tl + s * np.clip(np.interp(u, self.u, self.tl0) - tl, 0, 0.5 * tl + 2)
+        sl = s * self.lower                                   # v2: lower lip only a little (it used to "hang")
+        tu_t = tu + s * np.clip(np.interp(u, self.u, self.tu0) - tu, 0, 0.5 * tu + 1.5)
+        tl_t = tl + sl * np.clip(np.interp(u, self.u, self.tl0) - tl, 0, 0.2 * tl + 1.0)
+        seen = (m > 0.5).sum(0)[xa:xa + len(u)] >= 3              # columns where lips were really found
+        seen = np.convolve(seen.astype(np.float32), np.ones(5) / 5, "same") > 0.99
+        tu_t = np.where(seen, tu_t, tu)
+        tl_t = np.where(seen, tl_t, tl)
         H, W = m.shape
         reg = a[y0:y0 + H, x0:x0 + W]
         sy = np.tile(np.arange(H, dtype=np.float32)[:, None], (1, W))
@@ -732,7 +740,7 @@ class _LipFix:
         for k in range(len(u)):
             x = xa + k
             ytp, ybp = yiu[k] - tu_t[k], yil[k] + tl_t[k]
-            mu_, ml_ = 2.0 * (yt[k] - ytp) + 5, 2.0 * (ybp - yb[k]) + 5
+            mu_, ml_ = 2.0 * (yt[k] - ytp) + 5, 3.0 * (ybp - yb[k]) + 6
             kd = [ytp - mu_, ytp, yiu[k], yil[k] + 1e-3, ybp, ybp + ml_]
             ks = [ytp - mu_, yt[k], yiu[k], yil[k] + 1e-3, yb[k], ybp + ml_]
             if not all(np.diff(kd) > 0):
@@ -742,7 +750,7 @@ class _LipFix:
         # fade the change out at the mouth corners (no seams)
         d = sy - ys[:, None]
         w = np.zeros(W, np.float32)
-        w[xa:xa + len(u)] = np.clip(np.minimum(u, 1 - u) / 0.12, 0, 1)
+        w[xa:xa + len(u)] = np.clip(np.minimum(u, 1 - u) / 0.22, 0, 1) ** 1.5
         w = np.convolve(np.pad(w, 3, mode="edge"), np.ones(7) / 7, "valid")
         d = d * w[None, :]
         d = np.apply_along_axis(lambda c: np.convolve(np.pad(c, 2, mode="edge"), np.ones(5) / 5, "valid"), 1, d)
@@ -828,6 +836,9 @@ class _LazyLips:
 
 
 def _ai_mouth(rig, track, sr, acfg, log=print):
+    if os.environ.get("LIPTEST_CFG"):                    # test-only: override settings from env (JSON)
+        import json as _j
+        acfg = dict(acfg); acfg.update(_j.loads(os.environ["LIPTEST_CFG"]))
     """Run MuseTalk on the still face. Returns (patches[25fps], weights[25fps], box, mask) or None."""
     import time
     from PIL import ImageFilter
@@ -876,6 +887,12 @@ def _ai_mouth(rig, track, sr, acfg, log=print):
     budget = float(os.environ.get("AI_MAX_MINUTES", acfg.get("ai_max_minutes", 45))) * 60
     patches = {}
     t1 = time.time()
+    cache_f = os.environ.get("MUSETALK_CACHE")          # testing only: reuse AI lips between test renders
+    if cache_f and os.path.exists(cache_f):
+        z = np.load(cache_f)
+        patches = {int(k): z[k] for k in z.files}
+        idx, extra, first = [], [], 0
+        log(f"   [lipsync] {len(patches)} AI lip frames loaded from cache")
     for k in range(0, len(idx), batch):
         sel = idx[k:k + batch]
         outs = mt.generate(ref, chunks[sel], batch=len(sel), log=lambda *_: None)
@@ -909,13 +926,17 @@ def _ai_mouth(rig, track, sr, acfg, log=print):
         if n_fill == len(extra):
             log(f"   [lipsync] every frame has real AI lips ({len(patches)} frames)")
         idx = sorted(patches)
+    if cache_f and not os.path.exists(cache_f):
+        np.savez(cache_f, **{str(k): v for k, v in patches.items()})
+    idx = sorted(patches) if cache_f else idx
     # small 256px faces are kept; each one is resized + colour matched only when its frame is drawn
     # (keeps memory low: a 60 s Reel has ~1100 lip frames)
     fix = None
     if acfg.get("lip_match", True):
         try:
             L256 = (P - np.array(box[:2], np.float64)) * np.array([256.0 / bw, 256.0 / bh])
-            fix = _LipFix(crop, L256, float(acfg.get("lip_match_strength", 0.85)))
+            fix = _LipFix(crop, L256, float(acfg.get("lip_match_strength", 0.85)),
+                          float(acfg.get("lip_match_lower", 0.35)))
             log(f"   [lipsync] lip match: {'on' if fix.ok else 'off (lips not found)'}")
             fix = fix if fix.ok else None
         except Exception as e:
