@@ -1,0 +1,495 @@
+{
+ "default_topic": "health",
+ "topics": {
+  "anxiety": {
+   "keywords": [],
+   "seo": "calming anxiety the Islamic way",
+   "tags": [
+    "#anxietyrelief",
+    "#mentalhealth",
+    "#calm",
+    "#tawakkul"
+   ],
+   "hooks": [
+    "A calm heart, the Quran way 🌿",
+    "When worry won't stop, try this 🤍",
+    "Islamic tools for an anxious mind 🌙"
+   ]
+  },
+  "stress": {
+   "keywords": [],
+   "seo": "handling stress with faith and science",
+   "tags": [
+    "#stressrelief",
+    "#mentalhealth",
+    "#selfcare",
+    "#burnout"
+   ],
+   "hooks": [
+    "Feeling overloaded? Read this 🌿",
+    "Allah measured this test for you 🤍",
+    "Stress, faith and your body 🧠"
+   ]
+  },
+  "sabr": {
+   "keywords": [],
+   "seo": "patience (sabr) and resilience",
+   "tags": [
+    "#sabr",
+    "#patience",
+    "#resilience",
+    "#mentalhealth"
+   ],
+   "hooks": [
+    "What sabr really means 🌙",
+    "Patience is a skill, not silence 🤍",
+    "Steady heart, steady steps 🌿"
+   ]
+  },
+  "hope": {
+   "keywords": [],
+   "seo": "hope and healing from low mood",
+   "tags": [
+    "#hope",
+    "#mentalhealth",
+    "#healing",
+    "#depressionhelp"
+   ],
+   "hooks": [
+    "After hardship comes ease 🌅",
+    "Never lose hope 🤍",
+    "A verse for heavy days 🌙"
+   ]
+  },
+  "emotions": {
+   "keywords": [],
+   "seo": "understanding your emotions in Islam",
+   "tags": [
+    "#emotionalhealth",
+    "#mentalhealth",
+    "#feelings",
+    "#selfcare"
+   ],
+   "hooks": [
+    "It's okay to feel this 🤍",
+    "What prophets did with grief 🌧️",
+    "Emotional balance, the Quran way ⚖️"
+   ]
+  },
+  "guilt": {
+   "keywords": [],
+   "seo": "guilt, shame and self-forgiveness",
+   "tags": [
+    "#tawbah",
+    "#selfcompassion",
+    "#mentalhealth",
+    "#healing"
+   ],
+   "hooks": [
+    "Allah's mercy is bigger 🤍",
+    "Guilt vs shame: know the difference 🌿",
+    "You can always return 🌙"
+   ]
+  },
+  "anger": {
+   "keywords": [],
+   "seo": "controlling anger with the Sunnah",
+   "tags": [
+    "#angermanagement",
+    "#selfcontrol",
+    "#mentalhealth",
+    "#sunnah"
+   ],
+   "hooks": [
+    "Real strength is self-control 💪",
+    "A Sunnah trick for anger 🌿",
+    "Calm down the Prophetic way 🤍"
+   ]
+  },
+  "relationships": {
+   "keywords": [],
+   "seo": "healthy relationships in Islam",
+   "tags": [
+    "#relationships",
+    "#marriage",
+    "#kindness",
+    "#family"
+   ],
+   "hooks": [
+    "Love and mercy, the Quran way 🤍",
+    "Kindness that heals relationships 🌿",
+    "Small acts, deep bonds ✨"
+   ]
+  },
+  "overthinking": {
+   "keywords": [],
+   "seo": "overthinking and rumination",
+   "tags": [
+    "#overthinking",
+    "#mentalhealth",
+    "#mindset",
+    "#peaceofmind"
+   ],
+   "hooks": [
+    "Stop the 'if only' loop 🔁",
+    "Overthinking? Read this 🌿",
+    "Give people 70 excuses 🤍"
+   ]
+  },
+  "mindset": {
+   "keywords": [],
+   "seo": "a positive Islamic mindset",
+   "tags": [
+    "#mindset",
+    "#positivethinking",
+    "#growth",
+    "#mentalhealth"
+   ],
+   "hooks": [
+    "Every closed door has a reason 🚪",
+    "Good in every situation ✨",
+    "Reframe it the Quran way 🌿"
+   ]
+  },
+  "gratitude": {
+   "keywords": [],
+   "seo": "gratitude and happiness",
+   "tags": [
+    "#gratitude",
+    "#alhamdulillah",
+    "#happiness",
+    "#mentalhealth"
+   ],
+   "hooks": [
+    "Gratitude rewires your brain 🧠",
+    "Count these 3 blessings 🤍",
+    "Alhamdulillah changes everything ✨"
+   ]
+  },
+  "selfworth": {
+   "keywords": [],
+   "seo": "self-worth and body image",
+   "tags": [
+    "#selfworth",
+    "#bodyimage",
+    "#selflove",
+    "#confidence"
+   ],
+   "hooks": [
+    "You were made in the best form 🤍",
+    "Your worth isn't your looks 🌿",
+    "Be gentle with yourself ✨"
+   ]
+  },
+  "loneliness": {
+   "keywords": [],
+   "seo": "loneliness and connection",
+   "tags": [
+    "#loneliness",
+    "#mentalhealth",
+    "#belonging",
+    "#community"
+   ],
+   "hooks": [
+    "You are not forgotten 🌙",
+    "Allah has not left you 🤍",
+    "When you feel alone, read this 🌿"
+   ]
+  },
+  "mindfulness": {
+   "keywords": [],
+   "seo": "mindfulness, dhikr and nature",
+   "tags": [
+    "#mindfulness",
+    "#dhikr",
+    "#nature",
+    "#peace"
+   ],
+   "hooks": [
+    "Islamic mindfulness 🌿",
+    "Dhikr and a calm mind 🤍",
+    "Walk, reflect, breathe 🌳"
+   ]
+  },
+  "habits": {
+   "keywords": [],
+   "seo": "building good habits that last",
+   "tags": [
+    "#habits",
+    "#selfimprovement",
+    "#productivity",
+    "#discipline"
+   ],
+   "hooks": [
+    "Small deeds, big change 🌱",
+    "How habits really form 🧠",
+    "Barakah in the early morning 🌅"
+   ]
+  },
+  "sleep": {
+   "keywords": [],
+   "seo": "better sleep with the Sunnah",
+   "tags": [
+    "#sleep",
+    "#sleepbetter",
+    "#health",
+    "#sunnah"
+   ],
+   "hooks": [
+    "Sleep is a gift with a purpose 🌙",
+    "A Prophetic bedtime routine 😴",
+    "Fix your sleep the Sunnah way 🌙"
+   ]
+  },
+  "food": {
+   "keywords": [],
+   "seo": "healthy eating the Prophetic way",
+   "tags": [
+    "#healthyeating",
+    "#nutrition",
+    "#sunnahfood",
+    "#healthylifestyle"
+   ],
+   "hooks": [
+    "The best diet rule ever written 🍽️",
+    "Eat like the Prophet ﷺ 🌿",
+    "Halal and tayyib, both matter 🥗"
+   ]
+  },
+  "fasting": {
+   "keywords": [],
+   "seo": "fasting for body and mind",
+   "tags": [
+    "#fasting",
+    "#intermittentfasting",
+    "#sunnahfasting",
+    "#health"
+   ],
+   "hooks": [
+    "Fasting trains the mind 🌙",
+    "Monday and Thursday fasts 🌿",
+    "What fasting does to your body 🧠"
+   ]
+  },
+  "healing": {
+   "keywords": [],
+   "seo": "Prophetic medicine and modern science",
+   "tags": [
+    "#propheticmedicine",
+    "#naturalremedies",
+    "#healing",
+    "#health"
+   ],
+   "hooks": [
+    "Prophetic medicine meets science 🌿",
+    "Every disease has a cure 🤍",
+    "Honey, black seed and science 🍯"
+   ]
+  },
+  "health": {
+   "keywords": [],
+   "seo": "protecting your health as a trust",
+   "tags": [
+    "#health",
+    "#healthylifestyle",
+    "#wellness",
+    "#selfcare"
+   ],
+   "hooks": [
+    "Your body has a right over you 🤍",
+    "Health is a trust 🌿",
+    "Two blessings people lose ⏳"
+   ]
+  },
+  "hygiene": {
+   "keywords": [],
+   "seo": "cleanliness and hygiene in Islam",
+   "tags": [
+    "#hygiene",
+    "#cleanliness",
+    "#wudu",
+    "#health"
+   ],
+   "hooks": [
+    "Purity is half of faith 💧",
+    "Science behind wudu 🌿",
+    "The miswak and your teeth 🪥"
+   ]
+  },
+  "movement": {
+   "keywords": [],
+   "seo": "exercise and movement in the Sunnah",
+   "tags": [
+    "#exercise",
+    "#fitness",
+    "#walking",
+    "#healthylifestyle"
+   ],
+   "hooks": [
+    "The Prophet ﷺ raced too 🏃‍♀️",
+    "Move your body, lift your mood 🌿",
+    "Exercise is Sunnah 💪"
+   ]
+  },
+  "marriage": {
+   "keywords": [],
+   "seo": "a happy marriage in Islam",
+   "tags": [
+    "#marriage",
+    "#muslimmarriage",
+    "#relationshipgoals",
+    "#husbandandwife"
+   ],
+   "hooks": [
+    "The Quran's rule for a happy marriage 🤍",
+    "Small kindness, strong marriage 🌿",
+    "Be garments for each other ✨"
+   ]
+  },
+  "family": {
+   "keywords": [],
+   "seo": "a peaceful Muslim family",
+   "tags": [
+    "#family",
+    "#muslimfamily",
+    "#familytime",
+    "#home"
+   ],
+   "hooks": [
+    "Make your home a place of peace 🏡",
+    "The comfort of our eyes 🤍",
+    "Family rituals that heal 🌿"
+   ]
+  },
+  "parenting": {
+   "keywords": [],
+   "seo": "Islamic parenting with modern child psychology",
+   "tags": [
+    "#parenting",
+    "#muslimparents",
+    "#parentingtips",
+    "#childdevelopment"
+   ],
+   "hooks": [
+    "Parenting the Prophetic way 🤍",
+    "Raise confident, kind children 🌱",
+    "Warm but firm: the best style 🌿"
+   ]
+  },
+  "women": {
+   "keywords": [],
+   "seo": "honouring mothers and women in Islam",
+   "tags": [
+    "#mother",
+    "#muslimwomen",
+    "#motherhood",
+    "#womenempowerment"
+   ],
+   "hooks": [
+    "Your mother, then your mother… 🤍",
+    "Support new mothers 🌸",
+    "The unseen work of mothers 🌿"
+   ]
+  },
+  "elders": {
+   "keywords": [],
+   "seo": "caring for parents and elders",
+   "tags": [
+    "#parents",
+    "#elderlycare",
+    "#respect",
+    "#family"
+   ],
+   "hooks": [
+    "Never say 'uff' to them 🤍",
+    "Honour your elders 🌿",
+    "A dua for your parents 🤲"
+   ]
+  },
+  "community": {
+   "keywords": [],
+   "seo": "building a kind Muslim community",
+   "tags": [
+    "#community",
+    "#kindness",
+    "#ummah",
+    "#neighbours"
+   ],
+   "hooks": [
+    "Love for others what you love for yourself 🤍",
+    "One salaam can start a friendship 🌿",
+    "Community begins at your door ✨"
+   ]
+  },
+  "halalfood": {
+   "keywords": [],
+   "seo": "checking halal food and ingredients",
+   "tags": [
+    "#halalfood",
+    "#halal",
+    "#foodlabels",
+    "#halallifestyle"
+   ],
+   "hooks": [
+    "Is your snack really halal? 🔍",
+    "Doubtful ingredients to know 🌿",
+    "Halal food science made simple 🍽️"
+   ]
+  }
+ },
+ "niche_tags": [
+  "#islamicpsychology",
+  "#muslimwellness",
+  "#mentalhealth",
+  "#prophetichealth",
+  "#quran"
+ ],
+ "kinds": {
+  "verse": {
+   "niche_tags": [
+    "#islamicpsychology",
+    "#quran",
+    "#muslimwellness",
+    "#mentalhealth",
+    "#healing"
+   ],
+   "seo_templates": [
+    "Islamic psychology and health: what {author} teaches about {seo}, linked with modern science.",
+    "Quran and wellbeing: {author} on {seo}, explained in one minute with a simple step for today.",
+    "Mind and body in Islam: {author} on {seo}. Faith and science for a calm heart and a healthy body."
+   ],
+   "hooks": [
+    "A Quran verse for your mind and body 📖",
+    "What the Quran says about your wellbeing 🌿"
+   ]
+  },
+  "hadith": {
+   "niche_tags": [
+    "#prophetichealth",
+    "#hadith",
+    "#sunnah",
+    "#muslimwellness",
+    "#mentalhealth"
+   ],
+   "seo_templates": [
+    "Prophetic wisdom on {seo}: a short hadith explained with modern science and one simple step.",
+    "Sunnah and science: {author} on {seo}, made simple in one minute.",
+    "Islamic wellness from the Sunnah: {author} on {seo}, for a calm mind and a healthy body."
+   ],
+   "hooks": [
+    "Sunnah advice that science supports 🌿",
+    "A hadith for your heart and health 🤍"
+   ]
+  }
+ },
+ "ctas": [
+  "📌 Save this for a day you need it.",
+  "💬 Share your answer below, I read every comment 🤍",
+  "📤 Send this to someone who needs it today."
+ ],
+ "follows": [
+  "Follow Maryam Siddiqui for daily Islamic mind & body wellness 🌿",
+  "Follow for Quran, Sunnah & science for a calm heart 🤍",
+  "Follow for faith-based mental health and healthy living ✨"
+ ]
+}
