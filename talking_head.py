@@ -844,8 +844,10 @@ class _LipCap:
          mouth is narrowed back to it (smoothly over time, never widened). Frames that are already
          narrower are left exactly as the AI drew them."""
 
-    def __init__(self, ref256, pts256, cap=1.0, tone=1.0, log=print):
+    def __init__(self, ref256, pts256, cap=1.0, tone=1.0, log=print, cap_min=0.92, thin=1.0):
         L = np.asarray(pts256, np.float64)
+        self.cap_min = float(cap_min)    # v6: how much a too-wide frame may be narrowed (0.85 = up to 15 %)
+        self.thin = float(thin)          # v6: <1 = upper+lower lip a little thinner while the mouth is open
         self.cx = float((L[61, 0] + L[291, 0]) / 2)
         self.cy = float((L[13, 1] + L[14, 1]) / 2)
         self.mw = float(abs(L[291, 0] - L[61, 0]))
@@ -931,6 +933,45 @@ class _LipCap:
         xs = xx + wy * (self.cx + np.sign(dx) * src - xx)
         return _sample(np.asarray(patch, np.float32), xs.astype(np.float32), yy)
 
+    def _warp2(self, patch, sx, sy):
+        """v6: narrow the mouth (sx) AND make the lips thinner (sy), both only around the mouth and
+        blended smoothly into her cheeks/chin (no edges, nothing outside the mouth moves)"""
+        H = W = 256
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        mw = self.mw
+        dx, dy = xx - self.cx, yy - self.cy
+        ax, ay_ = np.abs(dx), np.abs(dy)
+        # one smooth oval around the mouth: full effect inside, fading to nothing at twice the size
+        # (no edges anywhere; nose, cheeks, jaw line and chin stay where they are)
+        rx = dx / (0.55 * mw)
+        ry = dy / np.where(dy < 0, 0.25 * mw, 0.35 * mw)
+        r = np.sqrt(rx * rx + ry * ry)
+        w_ = np.clip(2.0 - r, 0, 1); w_ = w_ * w_ * (3 - 2 * w_)
+        xs = xx + w_ * dx * (1.0 / sx - 1.0)
+        ys = yy + w_ * dy * (1.0 / sy - 1.0)
+        return _sample(np.asarray(patch, np.float32), xs.astype(np.float32), ys.astype(np.float32))
+
+    def _open(self, a):
+        """how open the mouth is: number of dark (inside of the mouth) pixels in her lip area"""
+        z = a[self.zone]
+        sk = a[self.ring]
+        if len(z) < 30 or len(sk) < 30:
+            return 0.0
+        return float((z.mean(1) < 0.55 * float(np.median(sk.mean(1)))).sum())
+
+    @staticmethod
+    def _ramp(fs, keys, lo=1.0, n=4):
+        """each speech part starts/ends softly at 'no change' (no jump when the real photo comes back)"""
+        seg = np.r_[0, np.cumsum(np.diff(keys) > 3)]
+        out = fs.copy()
+        for s_ in np.unique(seg):
+            ii = np.where(seg == s_)[0]
+            m = len(ii)
+            r = np.minimum(np.arange(m) + 1, np.arange(m)[::-1] + 1) / float(n + 1)
+            r = np.clip(r, 0, 1)
+            out[ii] = lo + (fs[ii] - lo) * r
+        return out
+
     def apply(self, patches):
         """changes the patches dict in place (each AI frame is processed once)"""
         if not self.ok or not patches:
@@ -949,7 +990,7 @@ class _LipCap:
         w = np.array([meas[k][0] for k in keys], np.float64)
         w = np.where(w == w, w, self.w0 * 0.9)
         f = np.minimum(1.0, self.w0 * self.cap / np.maximum(w, 1.0))
-        f = np.clip(f, 0.92, 1.0)
+        f = np.clip(f, self.cap_min, 1.0)
         # a gap between two speech parts restarts the smoothing
         seg = np.r_[0, np.cumsum(np.diff(keys) > 3)]
         fs = f.copy()
@@ -960,18 +1001,33 @@ class _LipCap:
             v = np.min(np.stack([vp[j:j + len(v)] for j in range(5)]), 0)          # keep the narrowing on peaks
             vp = np.pad(v, 3, mode="edge")
             fs[ii] = np.convolve(vp, np.ones(7) / 7, "valid")                       # smooth in time
+        fs = self._ramp(fs, keys)
+        # v6: thinner lips while the mouth is open (more open = a little thinner, closed = untouched)
+        sy = np.ones(len(keys))
+        if self.thin < 0.999:
+            op = np.array([self._open(np.asarray(patches[k], np.float32)) for k in keys], np.float64)
+            top = float(np.percentile(op, 90)) if len(op) else 0.0
+            o = np.clip(op / top, 0, 1) if top > 5 else np.zeros(len(keys))
+            o = np.sqrt(o)
+            sy = 1.0 - (1.0 - self.thin) * (0.35 + 0.65 * o)    # always a bit thinner while talking, more when open
+            seg = np.r_[0, np.cumsum(np.diff(keys) > 3)]
+            for s_ in np.unique(seg):
+                ii = np.where(seg == s_)[0]
+                vp = np.pad(sy[ii], 2, mode="edge")
+                sy[ii] = np.convolve(vp, np.ones(5) / 5, "valid")
+            sy = self._ramp(sy, keys)
         n_cap = 0
-        for k, fk in zip(keys, fs):
+        for k, fk, syk in zip(keys, fs, sy):
             p = np.asarray(patches[k], np.float32)
             m = (meas[k][1] * self.zone)[..., None]
             if np.abs(shift).max() > 0.5:
                 p = p + m * shift[None, None, :].astype(np.float32)
-            if fk < 0.995:
-                p = self._warp(p, float(fk)); n_cap += 1
+            if fk < 0.995 or syk < 0.995:
+                p = self._warp2(p, float(fk), float(syk)); n_cap += 1
             patches[k] = np.clip(p, 0, 255).astype(np.uint8)
         self.log(f"   [lipsync] v5 lips: colour shift {np.round(shift, 1).tolist()} (to her real lip colour), "
                  f"{n_cap}/{len(keys)} frames narrowed back to her real mouth width "
-                 f"(AI width median {np.median(w) / self.w0:.2f}x of her photo)")
+                 f"(AI width median {np.median(w) / self.w0:.2f}x of her photo; lips thinner x{float(np.min(sy)):.2f} at most)")
 
 
 class _Chain:
@@ -1387,7 +1443,8 @@ def _ai_mouth(rig, track, sr, acfg, log=print):
         try:
             L256 = (P - np.array(box[:2], np.float64)) * np.array([256.0 / bw, 256.0 / bh])
             _LipCap(crop, L256, float(acfg.get("lip_cap_width", 1.0)), float(acfg.get("lip_tone", 1.0)),
-                    log=log).apply(patches)
+                    log=log, cap_min=float(acfg.get("lip_cap_min", 0.92)),
+                    thin=float(acfg.get("lip_thin", 1.0))).apply(patches)
         except Exception as e:
             log(f"   [lipsync] v5 lip cap skipped: {e}")
     lips = (P[UP_OUT + LO_OUT[::-1]] - np.array(box[:2], np.float64)) if len(P) > 409 else None

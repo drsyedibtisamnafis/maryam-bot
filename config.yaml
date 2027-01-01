@@ -1,6 +1,6 @@
 # ---- PAUSE SWITCH: true = the bot makes and posts NOTHING (owner asked to check videos first) ----
 paused: true
-approval_video: "lips-v5"   # while paused: make one test video with this name in preview/ (not posted)
+approval_video: "lips-v6"   # while paused: make one test video with this name in preview/ (not posted)
 
 # =====================================================================
 # CONFIGURATION  (operational settings — safe to commit)
@@ -55,7 +55,9 @@ reel:
     lip_thick: 1.0            # v4: natural lip thickness (no extra fullness)
     ai_detail: 0.0             # v5: like Zoya - no extra sharpening on the AI lips (it made them look bigger)
     lip_cap: true              # v5: AI mouth never wider than her real closed mouth (frames that are wider are narrowed)
-    lip_cap_width: 1.0         # 1.0 = exactly her photo's lip width at most
+    lip_cap_width: 0.90        # v6 (owner: still wider while speaking): talking mouth at most 90 % of her photo's lip width
+    lip_cap_min: 0.85          # v6: a too-wide frame may be narrowed up to 15 %
+    lip_thin: 0.85             # v6 (owner: upper + lower lip too thick): lips up to 15 % thinner while the mouth is open
     lip_tone: 1.0              # v5: AI lips get the colour of her real lips (they were darker/pinker = looked bigger)
     talk_smile: 0.0            # v5: no smile pull on the mouth corners while talking (it widened the mouth)
     lip_match_strength: 0.85   # 0 = off, 1 = exactly her photo's lip thickness
