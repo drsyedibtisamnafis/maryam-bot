@@ -4,26 +4,27 @@
     "9aaa104f5e47f5f5",
     "30941c9f45b83f8d",
     "31b7b7df009ae54d",
-    "04b0b325dda6f190"
+    "04b0b325dda6f190",
+    "8a96c8d735947a6a"
   ],
   "used_bg": [
     "mixkit:35040",
     "mixkit:100190",
     "mixkit:17547",
     "mixkit:4881",
-    "mixkit:1187"
+    "mixkit:1187",
+    "mixkit:39936"
   ],
-  "last_bg": "mixkit:1187",
+  "last_bg": "mixkit:39936",
   "last_run": {
-    "at": "2026-12-29T04:30:00+00:00",
+    "at": "2027-01-02T12:30:00+00:00",
     "facebook": "ok",
-    "instagram_direct": "Meta API error 400: None (code None, subcode None)",
     "instagram": "ok"
   },
-  "last_kind": "verse",
-  "last_post_at": "2027-01-02T03:03:47+00:00",
+  "last_kind": "hadith",
+  "last_post_at": "2027-01-02T12:30:40+00:00",
   "last_story": {
-    "at": "2026-12-29T04:31:34+00:00",
+    "at": "2027-01-02T12:30:40+00:00",
     "facebook": "ok",
     "instagram": "ok"
   },
